@@ -264,6 +264,11 @@ function togglePlayback() {
   }
   if (zoom.open) return;
   if (elapsed >= duration) choose(0);
+  if (elapsed === 0 && !motion.matches) {
+    for (const animation of slides[0].getAnimations({subtree:true})) {
+      if (animation instanceof CSSAnimation) animation.currentTime = 0;
+    }
+  }
   detailsFollowTime = true;
   cueScene();
   runningSince = performance.now() - elapsed;

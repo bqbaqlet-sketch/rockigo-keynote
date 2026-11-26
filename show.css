@@ -37,7 +37,7 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .scene.is-active { z-index:1; opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
 .light { color-scheme:light; --ink:#1a1030; --muted:#4c4263; --violet:#6336aa; --mint:#1a6859; }
 .atmosphere { position:fixed; inset:0; overflow:hidden; isolation:isolate; pointer-events:none; }
-.aurora { position:absolute; inset:-27%; filter:blur(34px); background:var(--wash); transform:translate3d(0,0,0); }
+.aurora { position:absolute; inset:-12%; background:var(--wash); transform:translate3d(0,0,0); }
 .is-active .aurora { animation:aurora-wander 12s ease-in-out infinite alternate; }
 @keyframes aurora-wander { to { transform:translate3d(-5%,4%,0) scale(1.09) rotate(-4deg); } }
 .terrain-rings { position:absolute; inset:auto -10% -44%; height:87%; opacity:.46; mask-image:linear-gradient(to top,#000,transparent 76%); background:repeating-radial-gradient(ellipse at center,#c4a2ff00 0 46px,#b18cff2a 47px 48px,#c4a2ff00 49px 80px); transform:rotateX(46deg); }
@@ -59,7 +59,7 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .secondary { background:#281b43; color:#fff; }
 .secondary:hover { background:#472d72; }
 .is-active .enter { animation:rise-in .78s var(--stage-ease) var(--delay,0ms) both; }
-@keyframes rise-in { from { opacity:0; translate:0 25px; filter:blur(6px); } to { opacity:1; translate:0 0; filter:none; } }
+@keyframes rise-in { from { opacity:0; translate:0 25px; } to { opacity:1; translate:0 0; } }
 .is-active .device-entry { animation:device-in 1.12s var(--stage-ease) var(--entry-delay,.16s) both; }
 @keyframes device-in { from { opacity:0; translate:var(--entry-x,0px) 59px; scale:.8; rotate:y -28deg; } to { opacity:1; translate:0 0; scale:1; rotate:y 0deg; } }
 [data-at] { opacity:1; transform:none; transition:opacity .42s ease, transform .58s var(--stage-ease); }
@@ -102,8 +102,8 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .log-entry { width:min(100%,505px); }
 .is-active .log-entry { animation:device-in 1.05s .14s var(--stage-ease) backwards; }
 .log-sheet { position:relative; display:grid; gap:clamp(9px,2vh,18px); padding:clamp(13px,2.5vw,27px); border:1px solid #b9a3e36c; border-radius:24px; background:linear-gradient(142deg,#2c263d,#181624 58%); transform:rotateX(calc(8deg + var(--lean-x))) rotateY(calc(-10deg + var(--lean-y))) rotateZ(-3deg); transition:transform .36s ease; box-shadow:9px 10px 0 #17121f,24px 39px 60px #07050c82; }
-.log-sheet figcaption,.log-legend { display:flex; justify-content:space-between; gap:12px; color:#e5def5; font-size:clamp(.69rem,1.12vw,.94rem); font-weight:650; }
-.log-sheet figcaption span:last-child { color:#bfb2dd; }
+.log-heading,.log-legend { display:flex; justify-content:space-between; gap:12px; color:#e5def5; font-size:clamp(.69rem,1.12vw,.94rem); font-weight:650; }
+.log-heading span:last-child { color:#bfb2dd; }
 #log-chart { display:block; width:100%; height:clamp(175px,37vh,365px); border-radius:8px; }
 .log-legend { justify-content:flex-start; gap:clamp(8px,2vw,20px); font-weight:500; }
 .log-legend span { display:flex; gap:5px; align-items:center; }
@@ -149,7 +149,7 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .pressure-card span:last-child { font-size:.84rem; }
 
 .rocky-scene { --bg:#0b0c18; --wash:radial-gradient(ellipse at 75% 52%,#6b53c082,transparent 41%),radial-gradient(ellipse at 82% 67%,#4565ba65,transparent 35%); }
-.rocky-spotlight { position:absolute; inset:0 0 3% 40%; background:conic-gradient(from 152deg at 48% 8%,transparent,#b4a1fb49 20deg,#cfc1fb20 32deg,transparent 47deg); filter:blur(21px); }
+.rocky-spotlight { position:absolute; inset:0 0 3% 40%; background:conic-gradient(from 152deg at 48% 8%,transparent,#b4a1fb49 20deg,#cfc1fb20 32deg,transparent 47deg); mask-image:radial-gradient(ellipse at 60% 52%,#000 20%,transparent 68%); }
 .is-active .rocky-spotlight { animation:spotlight 1.75s .25s ease both; }
 @keyframes spotlight { from { opacity:0; translate:18% 0; } to { opacity:1; translate:0 0; } }
 .example-command { display:inline-flex; gap:8px; align-items:center; padding:9px 13px; margin-top:clamp(13px,3.5vh,32px); border:1px solid #c9b0ff69; border-radius:12px; background:#9878e127; color:#efe3ff; font-weight:660; }
