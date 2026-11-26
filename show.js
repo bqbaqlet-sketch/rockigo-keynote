@@ -1,20 +1,22 @@
 "use strict";
 const slides = [...document.querySelectorAll(".scene")];
-const starts = RUN_OF_SHOW.map((_, index) => RUN_OF_SHOW.slice(0, index).reduce((sum, scene) => sum + scene.seconds, 0) * 1000);
-const duration = starts.at(-1) + RUN_OF_SHOW.at(-1).seconds * 1000;
-const deck = document.getElementById("deck");
-const dots = document.getElementById("dots");
-const prev = document.getElementById("prev");
-const play = document.getElementById("play");
-const next = document.getElementById("next");
-const time = document.getElementById("time");
-const timeline = document.getElementById("timeline-fill");
-const notes = document.getElementById("notes");
-const notesToggle = document.getElementById("notes-toggle");
-const fullToggle = document.getElementById("full-toggle");
-const coverStart = document.getElementById("cover-start");
-const zoom = document.getElementById("zoom-dialog");
-const zoomImage = document.getElementById("zoom-image");
+const phases = [];
+let duration = 0;
+for (const [index, slide] of slides.entries()) {
+  const reveals = [...slide.querySelectorAll("[data-at]")];
+  const highlights = [...slide.querySelectorAll("[data-focus-at]")]
+    .sort((a,b) => Number(a.dataset.focusAt) - Number(b.dataset.focusAt));
+  phases.push({start:duration,reveals,highlights});
+  duration += RUN_OF_SHOW[index].seconds * 1000;
+}
+const milestones = [...new Set([
+  ...phases.flatMap(({start,reveals,highlights}) => [
+    start,
+    ...reveals.map(node => start + Number(node.dataset.at) * 1000),
+    ...highlights.map(node => start + Number(node.dataset.focusAt) * 1000)
+  ]),
+  duration
+])].sort((a,b) => a - b);
 const rocky = document.getElementById("rocky");
 const character = document.getElementById("character");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -22,63 +24,12 @@ const chart = document.getElementById("log-chart");
 const numbers = [...document.querySelectorAll("[data-number]")];
 
 let active = -1;
+let animationFrame = 0;
+let modelRequest;
+let timer = 0;
 let elapsed = 0;
 let runningSince = null;
-let playerFrame = 0;
-let detailsFollowTime = false;
-let lastTimeLabel = "";
-let entryFrame = 0;
-let modelRequest;
-let touchStart;
-let zoomOrigin;
-
-const controls = slides.map((slide, index) => {
-  const dot = document.createElement("button");
-  dot.className = "dot";
-  dot.type = "button";
-  dot.title = slide.dataset.name;
-  dot.setAttribute("aria-label", (index + 1) + ". " + slide.dataset.name);
-  dot.addEventListener("click", () => choose(index));
-  dots.append(dot);
-  return {
-    dot,
-    reveals: [...slide.querySelectorAll("[data-at]")],
-    focus: [...slide.querySelectorAll("[data-focus-at]")].sort((a,b) => Number(a.dataset.focusAt) - Number(b.dataset.focusAt))
-  };
-});
-
-function stamp(milliseconds) {
-  const seconds = Math.floor(milliseconds / 1000);
-  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2,"0");
-}
-
-function updatePlayer() {
-  const playing = runningSince !== null;
-  const label = playing ? "Пауза" : elapsed >= duration ? "Повторить автопоказ" : elapsed === 0 ? "Начать автопоказ" : "Продолжить автопоказ";
-  play.textContent = playing ? "❚❚" : "▶";
-  play.setAttribute("aria-label",label);
-  play.title = label + " (пробел)";
-  coverStart.firstChild.nodeValue = playing ? "Пауза " : elapsed > 0 && elapsed < starts[1] ? "Продолжить автопоказ " : "Начать автопоказ ";
-}
-
-function updateTime() {
-  const label = stamp(elapsed) + " / " + stamp(duration);
-  if (label !== lastTimeLabel) {
-    time.textContent = label;
-    lastTimeLabel = label;
-  }
-  timeline.style.transform = "scaleX(" + elapsed / duration + ")";
-}
-
-function cueScene() {
-  const position = (elapsed - starts[active]) / 1000;
-  const {reveals,focus} = controls[active];
-  for (const node of reveals) {
-    node.classList.toggle("is-revealed", !detailsFollowTime || position >= Number(node.dataset.at));
-  }
-  const current = detailsFollowTime ? focus.findLast(node => position >= Number(node.dataset.focusAt)) : null;
-  for (const node of focus) node.classList.toggle("is-highlight", node === current);
-}
+let ready = false;
 
 function inlineAsset(id, type) {
   const block = document.getElementById(id);
@@ -181,7 +132,7 @@ function drawChart(progress) {
 }
 
 function revealGraphic(index) {
-  cancelAnimationFrame(entryFrame);
+  cancelAnimationFrame(animationFrame);
   if (index !== 1 && index !== 6) return;
   if (index === 1) fitChart();
   const begin = performance.now();
@@ -190,14 +141,13 @@ function revealGraphic(index) {
     const eased = 1 - (1 - progress) ** 2;
     if (index === 1) drawChart(eased);
     else for (const number of numbers) number.textContent = Math.round(Number(number.dataset.number) * eased);
-    if (progress < 1) entryFrame = requestAnimationFrame(animate);
+    if (progress < 1) animationFrame = requestAnimationFrame(animate);
   };
-  entryFrame = requestAnimationFrame(animate);
+  animationFrame = requestAnimationFrame(animate);
 }
 
-function setScene(index, writeHash = true) {
+function setScene(index) {
   if (index === active) return;
-  if (slides[active]?.contains(document.activeElement)) document.activeElement.blur();
   active = index;
   document.body.dataset.scene = String(index);
   slides.forEach((slide, position) => {
@@ -205,188 +155,66 @@ function setScene(index, writeHash = true) {
     slide.classList.toggle("is-active",current);
     slide.classList.toggle("is-before",position < index);
     slide.inert = !current;
-    if (current) {
-      slide.removeAttribute("aria-hidden");
-      controls[position].dot.setAttribute("aria-current","step");
-    } else {
-      slide.setAttribute("aria-hidden","true");
-      controls[position].dot.removeAttribute("aria-current");
-    }
+    if (current) slide.removeAttribute("aria-hidden");
+    else slide.setAttribute("aria-hidden","true");
   });
-  slides[index].scrollTop = 0;
-  prev.disabled = index === 0;
-  next.disabled = index === slides.length - 1;
-  document.getElementById("scene-number").value = "Слайд " + (index + 1) + " из " + slides.length + ". " + slides[index].dataset.name;
-  const script = RUN_OF_SHOW[index];
-  document.getElementById("speaker-label").textContent = script.speaker + "  ·  " + stamp(starts[index]) + "–" + stamp(starts[index] + script.seconds * 1000);
-  document.getElementById("notes-name").textContent = script.title;
-  document.getElementById("speaker-text").textContent = script.text;
-  document.getElementById("speaker-action").textContent = script.cue;
-  if (writeHash) history.replaceState(null,"","#" + (index + 1));
   if (index >= 2 && index <= 4) prepareRocky();
-  updateRocky();
   revealGraphic(index);
+  updateRocky();
 }
 
-function choose(index, writeHash = true) {
-  const target = Math.max(0, Math.min(slides.length - 1,index));
-  halt();
-  detailsFollowTime = false;
-  elapsed = starts[target];
-  setScene(target,writeHash);
-  cueScene();
-  updateTime();
-  updatePlayer();
-}
+function advance() {
+  const now = performance.now();
+  const playhead = Math.min(duration,elapsed + now - runningSince);
+  const index = phases.findLastIndex(({start}) => start <= playhead);
+  setScene(index);
 
-function frame(now) {
-  if (runningSince === null) return;
-  elapsed = Math.min(duration, Math.max(0,now - runningSince));
-  const current = starts.findLastIndex(start => start <= elapsed);
-  setScene(current);
-  cueScene();
-  updateTime();
-  if (elapsed >= duration) halt();
-  else playerFrame = requestAnimationFrame(frame);
-}
+  const {start,reveals,highlights} = phases[index];
+  const position = (playhead - start) / 1000;
+  for (const node of reveals) node.classList.toggle("is-revealed",position >= Number(node.dataset.at));
+  const featured = highlights.findLast(node => position >= Number(node.dataset.focusAt));
+  for (const node of highlights) node.classList.toggle("is-highlight",node === featured);
 
-function halt() {
-  if (runningSince === null) return;
-  runningSince = null;
-  cancelAnimationFrame(playerFrame);
-  updatePlayer();
-}
-
-function togglePlayback() {
-  if (runningSince !== null) {
-    halt();
-    return;
+  const next = milestones.find(cue => cue > playhead);
+  if (next !== undefined) {
+    timer = setTimeout(advance,Math.max(16,next - playhead));
+  } else {
+    elapsed = duration;
+    runningSince = null;
+    document.body.classList.add("show-complete");
   }
-  if (zoom.open) return;
-  if (elapsed >= duration) choose(0);
-  if (elapsed === 0 && !motion.matches) {
-    for (const animation of slides[0].getAnimations({subtree:true})) {
-      if (animation instanceof CSSAnimation) animation.currentTime = 0;
-    }
+}
+
+function syncWithTab() {
+  if (!ready) return;
+  if (document.hidden && runningSince !== null) {
+    clearTimeout(timer);
+    elapsed = Math.min(duration,elapsed + performance.now() - runningSince);
+    runningSince = null;
+  } else if (!document.hidden && runningSince === null && elapsed < duration) {
+    runningSince = performance.now();
+    advance();
   }
-  detailsFollowTime = true;
-  cueScene();
-  runningSince = performance.now() - elapsed;
-  updatePlayer();
-  playerFrame = requestAnimationFrame(frame);
+  updateRocky();
 }
 
-function followHash() {
-  const number = Number(location.hash.slice(1));
-  choose(Number.isInteger(number) && number >= 1 && number <= slides.length ? number - 1 : 0,false);
-}
-
-function toggleNotes(open = notes.hidden) {
-  notes.hidden = !open;
-  notesToggle.setAttribute("aria-expanded",String(open));
-}
-
-async function toggleFull() {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch (_) {}
-}
-
-prev.addEventListener("click",() => choose(active - 1));
-next.addEventListener("click",() => choose(active + 1));
-play.addEventListener("click",togglePlayback);
-coverStart.addEventListener("click",togglePlayback);
-notesToggle.addEventListener("click",() => toggleNotes());
-document.getElementById("notes-close").addEventListener("click",() => {
-  toggleNotes(false);
-  notesToggle.focus();
-});
-fullToggle.hidden = !document.fullscreenEnabled;
-fullToggle.addEventListener("click",toggleFull);
-document.addEventListener("fullscreenchange",() => {
-  const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "Во весь экран";
-  fullToggle.setAttribute("aria-label",label);
-  fullToggle.title = label + " (F)";
-});
-
-document.querySelector("[data-go]").addEventListener("click",event => {
-  event.preventDefault();
-  choose(0);
-});
-document.querySelectorAll("[data-zoom]").forEach(button => button.addEventListener("click",() => {
-  halt();
-  zoomOrigin = button;
-  const image = button.querySelector("img");
-  zoomImage.src = image.src;
-  zoomImage.alt = image.alt;
-  zoom.showModal();
-}));
-document.getElementById("zoom-close").addEventListener("click",() => zoom.close());
-zoom.addEventListener("click",event => { if (event.target === zoom) zoom.close(); });
-zoom.addEventListener("close",() => zoomOrigin?.focus({preventScroll:true}));
-
-addEventListener("hashchange",followHash);
 addEventListener("resize",() => {
   if (active !== 1) return;
-  cancelAnimationFrame(entryFrame);
+  cancelAnimationFrame(animationFrame);
   fitChart();
   drawChart(1);
 });
-document.addEventListener("visibilitychange",() => {
-  if (document.hidden) halt();
-  updateRocky();
-});
+document.addEventListener("visibilitychange",syncWithTab);
 motion.addEventListener("change",() => {
   revealGraphic(active);
   updateRocky();
 });
-addEventListener("keydown",event => {
-  if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || zoom.open) return;
-  if (event.key === "Escape" && !notes.hidden) {
-    toggleNotes(false);
-    notesToggle.focus();
-    return;
-  }
-  if (event.target.closest("model-viewer")) return;
-  if (event.code === "KeyN") { toggleNotes(); return; }
-  if (event.code === "KeyF") { void toggleFull(); return; }
-  if (event.code === "Space" && !event.target.closest("a,button")) {
-    event.preventDefault();
-    togglePlayback();
-  } else if (["ArrowLeft","PageUp","ArrowRight","PageDown"].includes(event.key)) {
-    event.preventDefault();
-    choose(active + (event.key === "ArrowLeft" || event.key === "PageUp" ? -1 : 1));
-  } else if (event.key === "Home" || event.key === "End") {
-    event.preventDefault();
-    choose(event.key === "Home" ? 0 : slides.length - 1);
-  }
+
+const coverImage = slides[0].querySelector("img");
+Promise.race([
+  coverImage.decode().catch(() => {}),
+  new Promise(resolve => setTimeout(resolve,1500))
+]).then(() => {
+  ready = true;
+  syncWithTab();
 });
-
-deck.addEventListener("touchstart",event => {
-  touchStart = event.touches.length === 1 && !event.target.closest("button,a,model-viewer") ? event.touches[0] : null;
-},{passive:true});
-deck.addEventListener("touchcancel",() => { touchStart = null; });
-deck.addEventListener("touchend",event => {
-  if (!touchStart) return;
-  const point = event.changedTouches[0];
-  const dx = point.clientX - touchStart.clientX;
-  const dy = point.clientY - touchStart.clientY;
-  touchStart = null;
-  if (Math.abs(dx) > 57 && Math.abs(dx) > Math.abs(dy) * 1.35) choose(active - Math.sign(dx));
-},{passive:true});
-
-document.querySelectorAll("[data-tilt]").forEach(visual => {
-  visual.addEventListener("pointermove",event => {
-    if (motion.matches || event.pointerType !== "mouse" || event.target.closest("model-viewer")) return;
-    const box = visual.getBoundingClientRect();
-    visual.style.setProperty("--lean-y", 11 * ((event.clientX - box.left) / box.width - .5) + "deg");
-    visual.style.setProperty("--lean-x", -9 * ((event.clientY - box.top) / box.height - .5) + "deg");
-  });
-  visual.addEventListener("pointerleave",() => {
-    visual.style.removeProperty("--lean-x");
-    visual.style.removeProperty("--lean-y");
-  });
-});
-
-followHash();

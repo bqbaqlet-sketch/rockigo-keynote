@@ -23,4 +23,3 @@ for (const [index, scene] of RUN_OF_SHOW.entries()) {
   start = end;
 }
 document.getElementById("summary").textContent = "Два спикера · " + format(start) + " на сцене · 30–45 секунд на живое демо";
-document.getElementById("print").addEventListener("click",() => window.print());

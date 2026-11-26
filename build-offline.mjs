@@ -13,13 +13,6 @@ const inlineImages=async html=>{
   }
   return html;
 };
-const addText=async(html,path,tag)=>{
-  const text=await read(path);
-  if(tag==="script")assert.ok(!/<\/script\b/i.test(text),path);
-  return tag==="style"
-    ? html.replace('<link rel="stylesheet" href="'+path+'">',()=>'<style>\n'+text+'\n</style>')
-    : html.replace('<script defer src="'+path+'"></script>',()=>'<script>\n'+text+'\n</script>');
-};
 const main=await read("index.html");
 const embedded=[];
 for(const [id,path] of [["viewer-data","assets/model-viewer.min.js"],["model-data","assets/rocky.glb"]]){
@@ -27,17 +20,13 @@ for(const [id,path] of [["viewer-data","assets/model-viewer.min.js"],["model-dat
 }
 const license=(await read("assets/LICENSE-model-viewer.txt")).replace(/<\/script/gi,"&lt;/script");
 embedded.push('<script type="text/plain" id="model-viewer-license">'+license+'</script>');
-let notes=await read("speakers.html");
-notes=notes.replaceAll('href="./index.html"','href="./RockiGo-keynote.html"');
-notes=await inlineImages(notes);
-notes=await addText(notes,"speakers.css","style");
-for(const path of ["show-script.js","speakers.js"])notes=await addText(notes,path,"script");
-const notesUrl="data:text/html;charset=utf-8;base64,"+Buffer.from(notes).toString("base64");
 let html=main.replace(/<link rel="preload" as="image" href="assets\/home\.png">\s*/,"");
 html=await inlineImages(html);
-html=await addText(html,"show.css","style");
-html=html.replace(/<script defer src="(?:show-script|show)\.js"><\/script>\s*/g,"");
-html=html.replaceAll('href="speakers.html"', 'href="'+notesUrl+'" download="RockiGo-speakers.html"');
+const css=await read("show.css");
+html=html.replace(/<link rel="stylesheet" href="show\.css(?:\?[^"]*)?">/,()=>'<style>\n'+css+'\n</style>');
+html=html.replace(/<script defer src="(?:show-script|show)\.js(?:\?[^"]*)?"><\/script>\s*/g,"");
+html=html.replace(/ data-(?:src|viewer)="[^"]+"/g,"");
+assert.ok(!/\b(?:src|href)="(?:assets\/|show)/.test(html),"The offline deck has external local assets");
 html=html.replace("</body>",()=>embedded.join("\n")+"\n</body>");
 for(const path of ["show-script.js","show.js"]){
   const text=await read(path);

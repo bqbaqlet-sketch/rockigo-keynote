@@ -8,18 +8,11 @@
 <title>RockiGo — показ ANABIOS</title>
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preload" as="image" href="assets/home.png">
-<link rel="stylesheet" href="show.css">
-<script defer src="show-script.js"></script>
-<script defer src="show.js"></script>
+<link rel="stylesheet" href="show.css?v=autoplay">
+<script defer src="show-script.js?v=autoplay"></script>
+<script defer src="show.js?v=autoplay"></script>
 </head>
 <body data-scene="0">
-<header class="topbar">
-  <a href="#1" class="brand" data-go="0"><img src="assets/logo.jpg" alt="" width="27" height="27"><span>Rocki<span>Go</span></span></a>
-  <div class="top-actions">
-    <button id="notes-toggle" type="button" aria-controls="notes" aria-expanded="false" title="Текст спикеров (N)">Текст спикеров</button>
-    <button id="full-toggle" type="button" aria-label="Во весь экран" title="Во весь экран (F)">⛶</button>
-  </div>
-</header>
 <main class="deck" id="deck" aria-label="Презентация RockiGo">
   <section class="scene cover is-active" data-name="RockiGo" aria-labelledby="title-1">
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="terrain-rings"></div><div class="cover-floor"></div></div>
@@ -29,16 +22,14 @@
         <h1 class="wordmark enter" id="title-1" style="--delay:260ms">Rocki<span>Go</span></h1>
         <p class="tagline enter" style="--delay:440ms">Геология в действии</p>
         <p class="lede enter" style="--delay:580ms">Мобильный практикум по нефтегазовой геологии.</p>
-        <button class="pill primary enter" id="cover-start" type="button" style="--delay:730ms">Начать автопоказ <span aria-hidden="true">→</span></button>
       </div>
-      <div class="visual cover-art" data-tilt>
+      <div class="visual cover-art">
         <div class="halo halo-one" aria-hidden="true"></div><div class="halo halo-two" aria-hidden="true"></div>
         <div class="hero-device device-entry">
-          <button class="phone" type="button" data-zoom aria-label="Увеличить главный экран">
+          <div class="phone">
             <img src="assets/home.png" alt="Главный экран RockiGo с Роки" fetchpriority="high">
-          </button>
+          </div>
         </div>
-        <span class="feature-label" aria-hidden="true"><i></i> Главный экран</span>
       </div>
     </div>
   </section>
@@ -56,7 +47,7 @@
           <li data-at="19">Что проверить дальше?</li>
         </ol>
       </div>
-      <figure class="visual log-art" data-tilt>
+      <figure class="visual log-art">
         <div class="log-entry">
           <div class="log-sheet">
             <div class="log-heading"><span>Схема каротажа</span><span>СП / ГК</span></div>
@@ -75,10 +66,10 @@
         <h2 class="enter" id="title-3">От урока к тесту</h2>
         <p class="lede enter" style="--delay:150ms">Расписание занятий, учебник с объяснениями и карта прогресса.</p>
       </div>
-      <div class="visual triptych" data-tilt>
-        <figure class="screen-group screen-left device-entry" data-focus-at="9"><button class="phone" type="button" data-zoom aria-label="Увеличить экран учебника"><img src="assets/books.png" alt="Урок с объяснениями и номерами страниц"></button><figcaption>Учебник</figcaption></figure>
-        <figure class="screen-group screen-center device-entry" data-focus-at="0"><button class="phone" type="button" data-zoom aria-label="Увеличить экран расписания"><img src="assets/course.png" alt="Расписание практикума на мобильном экране"></button><figcaption>План занятий</figcaption></figure>
-        <figure class="screen-group screen-right device-entry" data-focus-at="18"><button class="phone" type="button" data-zoom aria-label="Увеличить экран тестов"><img src="assets/tests.png" alt="Карта тестов RockiGo с уровнями"></button><figcaption>Карта тестов</figcaption></figure>
+      <div class="visual triptych">
+        <figure class="screen-group screen-left device-entry" data-focus-at="9"><div class="phone"><img src="assets/books.png" alt="Урок с объяснениями и номерами страниц"></div><figcaption>Учебник</figcaption></figure>
+        <figure class="screen-group screen-center device-entry" data-focus-at="0"><div class="phone"><img src="assets/course.png" alt="Расписание практикума на мобильном экране"></div><figcaption>План занятий</figcaption></figure>
+        <figure class="screen-group screen-right device-entry" data-focus-at="18"><div class="phone"><img src="assets/tests.png" alt="Карта тестов RockiGo с уровнями"></div><figcaption>Карта тестов</figcaption></figure>
       </div>
     </div>
   </section>
@@ -96,9 +87,9 @@
           <div data-at="22"><dt>Проверка</dt><dd>Одна ли глубина? Насколько точны замеры?</dd></div>
         </dl>
       </div>
-      <div class="visual single-art" data-tilt>
+      <div class="visual single-art">
         <div class="case-back" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="practice-device device-entry"><button class="phone" type="button" data-zoom aria-label="Увеличить задание"><img src="assets/practice.png" alt="Задание RockiGo о давлениях в стволе и пласте"></button></div>
+        <div class="practice-device device-entry"><div class="phone"><img src="assets/practice.png" alt="Задание RockiGo о давлениях в стволе и пласте"></div></div>
         <div class="pressure-card" data-at="13" aria-hidden="true"><span>ΔP</span><strong>+3</strong><span>МПа</span></div>
       </div>
     </div>
@@ -113,12 +104,12 @@
         <p class="lede enter" style="--delay:250ms">Роки открывает уроки, даёт подсказки и ставит закладки. Эти команды доступны офлайн.</p>
         <p class="example-command" data-at="5"><span aria-hidden="true">✦</span> «Открой мой урок»</p>
       </div>
-      <div class="visual rocky-art" data-tilt>
+      <div class="visual rocky-art">
         <div class="rocky-pedestal" aria-hidden="true"></div>
-        <div class="chat-device device-entry"><button class="phone" type="button" data-zoom aria-label="Увеличить экран чата"><img src="assets/rocky.png" alt="Чат с Роки и быстрыми командами"></button></div>
+        <div class="chat-device device-entry"><div class="phone"><img src="assets/rocky.png" alt="Чат с Роки и быстрыми командами"></div></div>
         <div class="character device-entry" id="character">
           <img class="character-poster" src="assets/logo.jpg" alt="Роки">
-          <model-viewer id="rocky" alt="Анимированная 3D-модель Роки. Можно вращать мышью или пальцем." camera-controls touch-action="pan-y" camera-orbit="0deg 83deg 108%" field-of-view="28deg" interaction-prompt="none" environment-image="neutral" exposure="1.35" loading="eager" data-src="assets/rocky.glb" data-viewer="assets/model-viewer.min.js"></model-viewer>
+          <model-viewer id="rocky" alt="Анимированная 3D-модель Роки." camera-orbit="0deg 83deg 108%" field-of-view="28deg" interaction-prompt="none" environment-image="neutral" exposure="1.35" loading="eager" data-src="assets/rocky.glb" data-viewer="assets/model-viewer.min.js"></model-viewer>
         </div>
       </div>
     </div>
@@ -137,7 +128,6 @@
         <li data-focus-at="17"><span>03</span><h3>Проверка</h3><p>Сверка цитат и чисел с исходником.</p></li>
         <li data-focus-at="25"><span>04</span><h3>Офлайн-курс</h3><p>Объяснения, маршрут и задания.</p></li>
       </ol>
-      <a class="pill secondary enter" style="--delay:420ms" href="https://bqbaqlet-sketch.github.io/rockigo/frozen/b180740/pipeline/" target="_blank" rel="noopener noreferrer">Открыть конвейер <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -157,35 +147,13 @@
         <figure><div class="credit-mark team-mark"><img src="assets/anabios.jpg" alt="Логотип ANABIOS"></div><figcaption>Команда ANABIOS</figcaption></figure>
         <figure><div class="credit-mark college-mark"><img src="assets/college.jpg" alt="Логотип колледжа"></div><figcaption>Таразский инновационный колледж</figcaption></figure>
       </div>
-      <div class="demo-actions enter" style="--delay:880ms">
-        <a class="pill primary" href="https://bqbaqlet-sketch.github.io/rockigo/" target="_blank" rel="noopener noreferrer">Открыть RockiGo <span aria-hidden="true">↗</span></a>
-        <a class="qr-link" href="https://bqbaqlet-sketch.github.io/rockigo/" target="_blank" rel="noopener noreferrer" aria-label="RockiGo на телефоне"><img src="assets/demo-qr.png" alt="QR-код RockiGo"></a>
-      </div>
+      <figure class="demo-code enter" style="--delay:880ms">
+        <img src="assets/demo-qr.png" alt="QR-код приложения RockiGo">
+        <figcaption>RockiGo на телефоне</figcaption>
+      </figure>
     </div>
   </section>
 </main>
-<aside class="notes" id="notes" hidden aria-labelledby="notes-name">
-  <div class="notes-head"><div><p id="speaker-label"></p><h2 id="notes-name"></h2></div><button type="button" id="notes-close" aria-label="Закрыть заметки">×</button></div>
-  <p class="speaker-text" id="speaker-text"></p>
-  <h3>В этот момент</h3>
-  <p id="speaker-action"></p>
-  <a id="script-link" href="speakers.html" target="_blank" rel="noopener noreferrer">Весь сценарий и план ↗</a>
-</aside>
-<dialog class="zoom-dialog" id="zoom-dialog" aria-label="Мобильный экран RockiGo">
-  <button class="zoom-close" id="zoom-close" type="button" aria-label="Закрыть экран">×</button>
-  <img id="zoom-image" alt="">
-</dialog>
-<footer class="player" aria-label="Управление показом">
-  <div class="timeline" aria-hidden="true"><div id="timeline-fill"></div></div>
-  <div class="player-row">
-    <button type="button" class="transport arrow" id="prev" aria-label="Предыдущий слайд" title="Предыдущий слайд (←)" disabled>←</button>
-    <button type="button" class="transport play" id="play" aria-label="Начать автопоказ" title="Начать автопоказ (пробел)">▶</button>
-    <button type="button" class="transport arrow" id="next" aria-label="Следующий слайд" title="Следующий слайд (→)">→</button>
-    <nav class="dots" id="dots" aria-label="Слайды"></nav>
-    <span class="time" id="time">0:00 / 3:19</span>
-    <output class="sr-only" id="scene-number" aria-live="polite"></output>
-  </div>
-</footer>
-<noscript><p class="noscript">Для автоматического показа включите JavaScript. <a href="speakers.html">Открыть сценарий</a>.</p></noscript>
+<noscript><p class="noscript">Для смены сцен включите JavaScript.</p></noscript>
 </body>
 </html>
