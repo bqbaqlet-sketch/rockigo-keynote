@@ -173,23 +173,18 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .metrics { display:flex; justify-content:center; gap:clamp(26px,7vw,100px); text-align:center; }
 .metrics dt { color:var(--mint); font-size:clamp(2.18rem,5.2vw,4.5rem); font-weight:750; letter-spacing:-.07em; line-height:1; font-variant-numeric:tabular-nums; }
 .metrics dd { margin:5px 0 0; color:var(--muted); font-size:clamp(.8rem,1.45vw,1.04rem); }
-.credits { display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,4.6vw,48px); text-align:center; }
+.credits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,2.8vw,34px); width:min(100%,590px); text-align:center; }
 .credits figure { display:grid; align-content:start; justify-items:center; gap:7px; }
 .credit-mark { display:grid; place-items:center; aspect-ratio:1; width:clamp(52px,9.5vh,86px); border-radius:14px; overflow:hidden; background:#f7f8fb; border:1px solid #fff8; }
 .credit-mark img { display:block; width:100%; height:100%; object-fit:contain; }
 .team-mark img { object-fit:cover; object-position:center; }
 .college-mark img { width:92%; height:92%; }
 .credits figcaption { color:#ebe3f8; font-size:clamp(.7rem,1.15vw,.95rem); font-weight:590; text-wrap:balance; }
-.kmg-feature {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); align-items:center;
-  gap:clamp(9px,1.9vw,26px); width:min(100%,690px);
-}
-.kmg-mark { display:grid; place-items:center; padding:clamp(8px,1.2vw,15px); border-radius:14px; background:#fff; box-shadow:0 12px 40px #09061481; }
-.kmg-mark img { display:block; width:100%; height:auto; }
-.kmg-photo { position:relative; overflow:hidden; border-radius:13px; border:1px solid #d9d3ff4d; box-shadow:0 12px 34px #05051574; }
-.kmg-photo img { display:block; width:100%; aspect-ratio:1.7; object-fit:cover; }
-.kmg-photo.field-photo img { object-position:50% 55%; }
-.kmg-photo figcaption { position:absolute; inset:auto 0 0; padding:12px 6px 5px; background:linear-gradient(transparent,#0b0d18e8); color:#fff; font-size:clamp(.64rem,1vw,.84rem); text-align:center; }
+.kmg-mark { aspect-ratio:auto; width:100%; max-width:164px; height:clamp(52px,9.5vh,86px); padding:clamp(2px,.8vw,8px); }
+.kmg-mark img { object-fit:contain; }
+.demo-code { display:grid; justify-items:center; gap:6px; text-align:center; }
+.demo-code img { display:block; width:clamp(134px,24vh,224px); height:auto; border-radius:10px; box-shadow:0 12px 32px #05051574; }
+.demo-code figcaption { color:#ebe3f8; font-size:clamp(.78rem,1.25vw,1rem); }
 .ending .end-layout { gap:clamp(12px,2.65vh,26px); }
 .noscript { position:fixed; z-index:10; inset:auto 0 12px; padding:14px; text-align:center; background:#20162c; }
 
@@ -210,11 +205,6 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
   .problem-steps { margin:11px auto 0; }
   .problem-point { text-align:left; gap:3px; padding:7px 0; }
   .problem-point p { font-size:clamp(.83rem,3.52vw,1rem); }
-  .kmg-feature { max-width:410px; gap:7px; grid-template-columns:1fr 1fr; }
-  .kmg-mark { grid-area:1 / 1 / 2 / -1; justify-self:center; width:min(48%,192px); padding:6px 10px; border-radius:10px; }
-  .kmg-photo { border-radius:9px; }
-  .kmg-photo img { aspect-ratio:2.1; }
-  .kmg-photo figcaption { padding:9px 4px 3px; }
   .log-sheet { padding:11px; gap:7px; }
   #log-chart { height:clamp(108px,25svh,211px); }
   .route-layout .copy h2,.process-layout .copy h2 { font-size:clamp(2.07rem,8.1vw,3.45rem); }
