@@ -7,14 +7,13 @@
 <meta name="description" content="RockiGo — мобильный практикум по нефтегазовой геологии. Презентация команды ANABIOS.">
 <title>RockiGo — показ ANABIOS</title>
 <link rel="icon" href="assets/logo.jpg">
-<link rel="preload" as="image" href="assets/home.png">
-<link rel="stylesheet" href="show.css?v=autoplay">
-<script defer src="show-script.js?v=autoplay"></script>
-<script defer src="show.js?v=autoplay"></script>
+<link rel="preload" as="image" href="assets/home-anabios.png">
+<link rel="stylesheet" href="show.css?v=finale">
+<script defer src="show.js?v=finale"></script>
 </head>
 <body data-scene="0">
 <main class="deck" id="deck" aria-label="Презентация RockiGo">
-  <section class="scene cover is-active" data-name="RockiGo" aria-labelledby="title-1">
+  <section class="scene cover is-active" data-seconds="19" data-name="RockiGo" aria-labelledby="title-1">
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="terrain-rings"></div><div class="cover-floor"></div></div>
     <div class="layout split">
       <div class="copy">
@@ -27,25 +26,28 @@
         <div class="halo halo-one" aria-hidden="true"></div><div class="halo halo-two" aria-hidden="true"></div>
         <div class="hero-device device-entry">
           <div class="phone">
-            <img src="assets/home.png" alt="Главный экран RockiGo с Роки" fetchpriority="high">
+            <img src="assets/home-anabios.png" alt="Главный экран RockiGo с Роки" fetchpriority="high">
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="scene problem" data-name="Проблема" aria-labelledby="title-2" aria-hidden="true" inert>
+  <section class="scene problem" data-seconds="30" data-name="Проблема и решение" aria-labelledby="title-2" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div></div>
     <div class="layout split">
       <div class="copy">
-        <p class="overline enter"><span></span> Задача новичка</p>
-        <h2 class="enter" id="title-2" style="--delay:120ms">Что видно<br><em>на кривой?</em></h2>
-        <p class="lede enter" style="--delay:230ms">В учебнике есть термины и формулы. На практике надо объяснить, что стоит за показаниями приборов.</p>
-        <ol class="reasoning">
-          <li data-at="5">Что измерили?</li>
-          <li data-at="11">Что это может означать?</li>
-          <li data-at="19">Что проверить дальше?</li>
-        </ol>
+        <h2 class="enter" id="title-2">От данных<br><em>к выводу</em></h2>
+        <div class="problem-steps">
+          <section class="problem-point enter" style="--delay:160ms">
+            <h3>Проблема</h3>
+            <p>Учебник объясняет термины. При разборе каротажа нужно связать показания приборов с породой и учесть условия замера.</p>
+          </section>
+          <section class="problem-point solution enter" style="--delay:440ms">
+            <h3>Решение</h3>
+            <p>В RockiGo глава становится практикой по геологическим данным. К разбору привязана страница источника.</p>
+          </section>
+        </div>
       </div>
       <figure class="visual log-art">
         <div class="log-entry">
@@ -59,7 +61,7 @@
     </div>
   </section>
 
-  <section class="scene route-scene light" data-name="Мобильный курс" aria-labelledby="title-3" aria-hidden="true" inert>
+  <section class="scene route-scene light" data-seconds="30" data-name="Мобильный курс" aria-labelledby="title-3" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="terrain-rings"></div></div>
     <div class="layout route-layout">
       <div class="copy centered">
@@ -74,7 +76,7 @@
     </div>
   </section>
 
-  <section class="scene evidence" data-name="Задача" aria-labelledby="title-4" aria-hidden="true" inert>
+  <section class="scene evidence" data-seconds="34" data-name="Задача" aria-labelledby="title-4" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="evidence-lines"></div></div>
     <div class="layout split evidence-layout">
       <div class="copy">
@@ -95,7 +97,7 @@
     </div>
   </section>
 
-  <section class="scene rocky-scene" data-name="Роки" aria-labelledby="title-5" aria-hidden="true" inert>
+  <section class="scene rocky-scene" data-seconds="23" data-name="Роки" aria-labelledby="title-5" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="rocky-spotlight"></div></div>
     <div class="layout split">
       <div class="copy">
@@ -115,7 +117,7 @@
     </div>
   </section>
 
-  <section class="scene process light" data-name="Конвейер" aria-labelledby="title-6" aria-hidden="true" inert>
+  <section class="scene process light" data-seconds="38" data-name="Конвейер" aria-labelledby="title-6" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="terrain-rings"></div></div>
     <div class="layout process-layout">
       <div class="copy centered">
@@ -131,7 +133,7 @@
     </div>
   </section>
 
-  <section class="scene ending" data-name="Демо" aria-labelledby="title-7" aria-hidden="true" inert>
+  <section class="scene ending" data-seconds="25" data-name="Финал" aria-labelledby="title-7" aria-hidden="true" inert>
     <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="terrain-rings"></div></div>
     <div class="layout end-layout">
       <div class="copy centered">
@@ -147,10 +149,17 @@
         <figure><div class="credit-mark team-mark"><img src="assets/anabios.jpg" alt="Логотип ANABIOS"></div><figcaption>Команда ANABIOS</figcaption></figure>
         <figure><div class="credit-mark college-mark"><img src="assets/college.jpg" alt="Логотип колледжа"></div><figcaption>Таразский инновационный колледж</figcaption></figure>
       </div>
-      <figure class="demo-code enter" style="--delay:880ms">
-        <img src="assets/demo-qr.png" alt="QR-код приложения RockiGo">
-        <figcaption>RockiGo на телефоне</figcaption>
-      </figure>
+      <div class="kmg-feature enter" style="--delay:850ms">
+        <figure class="kmg-photo field-photo">
+          <img src="assets/kmg-kashagan.jpg" alt="Спутниковый снимок морских объектов месторождения Кашаган">
+          <figcaption>Кашаган · Planet Labs, Inc.</figcaption>
+        </figure>
+        <div class="kmg-mark"><img src="assets/kazmunaygas.webp" alt="Логотип КазМунайГаз"></div>
+        <figure class="kmg-photo">
+          <img src="assets/kmg-pavlodar.jpg" alt="Здание КазТрансОйл в Павлодаре">
+          <figcaption>КазТрансОйл · Kei</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 </main>

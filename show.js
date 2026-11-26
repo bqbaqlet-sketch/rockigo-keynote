@@ -2,12 +2,12 @@
 const slides = [...document.querySelectorAll(".scene")];
 const phases = [];
 let duration = 0;
-for (const [index, slide] of slides.entries()) {
+for (const slide of slides) {
   const reveals = [...slide.querySelectorAll("[data-at]")];
   const highlights = [...slide.querySelectorAll("[data-focus-at]")]
     .sort((a,b) => Number(a.dataset.focusAt) - Number(b.dataset.focusAt));
   phases.push({start:duration,reveals,highlights});
-  duration += RUN_OF_SHOW[index].seconds * 1000;
+  duration += Number(slide.dataset.seconds) * 1000;
 }
 const milestones = [...new Set([
   ...phases.flatMap(({start,reveals,highlights}) => [

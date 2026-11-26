@@ -83,9 +83,11 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .hero-device { position:relative; width:auto; height:95%; transform:rotateX(7deg) rotateY(-20deg) rotateZ(10deg); transition:transform .36s ease; }
 
 .problem { --bg:#101019; --wash:radial-gradient(ellipse at 74% 54%,#5440738c,transparent 35%),radial-gradient(ellipse at 82% 44%,#22475962,transparent 33%); }
-.reasoning { list-style:none; padding:0; margin-top:clamp(13px,3.1vh,30px); display:grid; gap:8px; }
-.reasoning li { display:flex; align-items:center; gap:12px; color:var(--ink); font-size:clamp(.89rem,1.47vw,1.24rem); font-weight:620; }
-.reasoning li::before { content:""; display:block; width:24px; height:1px; background:#c49aff; box-shadow:0 0 9px #c49aff7a; }
+.problem-steps { display:grid; max-width:510px; margin-top:clamp(14px,3vh,27px); }
+.problem-point { display:grid; gap:6px; padding:clamp(9px,1.5vh,15px) 0; border-top:1px solid #d6bdf54d; }
+.problem-point h3 { color:#dfc8ff; font-size:clamp(.88rem,1.4vw,1.25rem); font-weight:750; }
+.problem-point.solution h3 { color:var(--mint); }
+.problem-point p { color:var(--muted); font-size:clamp(.93rem,1.47vw,1.33rem); line-height:1.38; text-wrap:pretty; }
 .log-art { height:auto; }
 .log-entry { width:min(100%,505px); }
 .is-active .log-entry { animation:device-in 1.05s .14s var(--stage-ease) backwards; }
@@ -178,11 +180,18 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
 .team-mark img { object-fit:cover; object-position:center; }
 .college-mark img { width:92%; height:92%; }
 .credits figcaption { color:#ebe3f8; font-size:clamp(.7rem,1.15vw,.95rem); font-weight:590; text-wrap:balance; }
-.demo-code { display:grid; justify-items:center; gap:7px; text-align:center; }
-.demo-code img { display:block; width:clamp(96px,16vh,152px); height:auto; aspect-ratio:1; border-radius:9px; box-shadow:0 9px 28px #03020965; }
-.demo-code figcaption { color:#eee4fc; font-size:clamp(.78rem,1.4vw,.98rem); }
+.kmg-feature {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); align-items:center;
+  gap:clamp(9px,1.9vw,26px); width:min(100%,690px);
+}
+.kmg-mark { display:grid; place-items:center; padding:clamp(8px,1.2vw,15px); border-radius:14px; background:#fff; box-shadow:0 12px 40px #09061481; }
+.kmg-mark img { display:block; width:100%; height:auto; }
+.kmg-photo { position:relative; overflow:hidden; border-radius:13px; border:1px solid #d9d3ff4d; box-shadow:0 12px 34px #05051574; }
+.kmg-photo img { display:block; width:100%; aspect-ratio:1.7; object-fit:cover; }
+.kmg-photo.field-photo img { object-position:50% 55%; }
+.kmg-photo figcaption { position:absolute; inset:auto 0 0; padding:12px 6px 5px; background:linear-gradient(transparent,#0b0d18e8); color:#fff; font-size:clamp(.64rem,1vw,.84rem); text-align:center; }
+.ending .end-layout { gap:clamp(12px,2.65vh,26px); }
 .noscript { position:fixed; z-index:10; inset:auto 0 12px; padding:14px; text-align:center; background:#20162c; }
-.noscript a { color:#e3cdfc; text-decoration:underline; }
 
 @media (max-width:740px) {
   .scene { padding-inline:clamp(15px,5vw,32px); }
@@ -198,11 +207,16 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
   .halo-two { width:min(71%,301px); }
   .problem .log-art { height:auto; }
   .log-entry { width:min(85%,389px); }
+  .problem-steps { margin:11px auto 0; }
+  .problem-point { text-align:left; gap:3px; padding:7px 0; }
+  .problem-point p { font-size:clamp(.83rem,3.52vw,1rem); }
+  .kmg-feature { max-width:410px; gap:7px; grid-template-columns:1fr 1fr; }
+  .kmg-mark { grid-area:1 / 1 / 2 / -1; justify-self:center; width:min(48%,192px); padding:6px 10px; border-radius:10px; }
+  .kmg-photo { border-radius:9px; }
+  .kmg-photo img { aspect-ratio:2.1; }
+  .kmg-photo figcaption { padding:9px 4px 3px; }
   .log-sheet { padding:11px; gap:7px; }
   #log-chart { height:clamp(108px,25svh,211px); }
-  .reasoning { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 11px; margin-top:10px; }
-  .reasoning li { font-size:.77rem; gap:5px; }
-  .reasoning li::before { width:7px; }
   .route-layout .copy h2,.process-layout .copy h2 { font-size:clamp(2.07rem,8.1vw,3.45rem); }
   .route-scene .triptych { --trip-height:min(42svh,60vw,345px); height:auto; gap:clamp(3px,2vw,10px); }
   .phone { --bezel:4px; --rim:clamp(12px,3.7vw,22px); box-shadow:0 1px 0 1px #d5ceee55 inset,3px 1px 0 #4d405f,5px 2px 0 #221a33,8px 13px 26px #0c071b63; }
@@ -247,6 +261,11 @@ h1,h2,h3,p,ol,dl,figure { margin:0; }
   .log-art,.triptych { height:auto; }
   .single-art { height:32svh; }
   .process-layout { gap:14px; }
+  .problem .split { gap:7px; }
+  .problem .log-sheet { transform:rotateZ(-2deg); }
+  .problem #log-chart { height:clamp(96px,21svh,145px); }
+  .ending .end-layout { gap:9px; }
+  .ending .wordmark { margin-bottom:10px; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; }
